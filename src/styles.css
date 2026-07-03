@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #102036;
+  background: #eef5fb;
+  --card: rgba(255, 255, 255, 0.82);
+  --line: rgba(36, 67, 98, 0.15);
+  --muted: #63758a;
+  --brand: #143f6b;
+  --brand-2: #1a91a8;
+  --shadow: 0 22px 55px rgba(14, 54, 84, 0.15);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background:
+  radial-gradient(circle at top left, rgba(71, 170, 199, 0.34), transparent 32rem),
+  radial-gradient(circle at 80% 10%, rgba(43, 93, 163, 0.18), transparent 25rem),
+  linear-gradient(180deg, #f7fbff 0%, #eaf3f9 100%);
+}
+button, select { font: inherit; }
+button { cursor: pointer; }
+
+.app-shell { width: min(980px, 100%); margin: 0 auto; padding: max(22px, env(safe-area-inset-top)) 18px 36px; }
+.hero { display: grid; grid-template-columns: 76px 1fr; gap: 18px; align-items: center; padding: 22px 8px 18px; }
+.app-mark { width: 76px; height: 76px; border-radius: 24px; background: linear-gradient(145deg, #123b66, #19aac0); box-shadow: 0 18px 40px rgba(20,63,107,.3); position: relative; overflow: hidden; }
+.app-mark:before { content: ""; position: absolute; inset: 13px; border: 4px solid rgba(255,255,255,.88); border-radius: 50%; }
+.app-mark:after { content: ""; position: absolute; left: 17px; right: 17px; top: 36px; height: 4px; background: rgba(255,255,255,.9); transform: rotate(-18deg); border-radius: 999px; }
+.app-mark span { position: absolute; width: 12px; height: 12px; right: 18px; top: 18px; background: #fff; border-radius: 999px; }
+.eyebrow { margin: 0 0 4px; color: var(--brand-2); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .76rem; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 4rem); letter-spacing: -0.06em; line-height: .95; }
+.hero p:last-child { margin: 10px 0 0; color: var(--muted); max-width: 46rem; }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 6px; border: 1px solid var(--line); background: rgba(255,255,255,.56); border-radius: 22px; backdrop-filter: blur(18px); position: sticky; top: 8px; z-index: 4; }
+.tabs button { border: 0; background: transparent; border-radius: 16px; padding: 12px; font-weight: 800; color: var(--muted); }
+.tabs .active { background: #fff; color: var(--brand); box-shadow: 0 8px 24px rgba(20,63,107,.12); }
+.stack { display: grid; gap: 16px; margin-top: 16px; }
+.stack-small { display: grid; gap: 10px; }
+.summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stat, .card, .game-card { border: 1px solid var(--line); background: var(--card); backdrop-filter: blur(18px); border-radius: 26px; box-shadow: var(--shadow); }
+.stat { padding: 18px; }
+.stat span { display: block; color: var(--muted); font-weight: 750; }
+.stat strong { font-size: 2.2rem; letter-spacing: -0.05em; }
+.card { padding: 20px; }
+.card h2, .section-title { margin: 0 0 8px; letter-spacing: -0.03em; }
+.card p { margin: 0; }
+.muted, .venue { color: var(--muted); }
+.control-card { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.primary { border: 0; color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-2)); padding: 13px 18px; border-radius: 16px; font-weight: 900; box-shadow: 0 10px 24px rgba(20,63,107,.24); }
+.notice { padding: 14px 16px; background: rgba(255, 235, 180, .8); border: 1px solid rgba(155, 118, 22, .2); border-radius: 18px; color: #684700; }
+.game-card { padding: 16px; }
+.game-card.in { border-color: rgba(26,145,168,.45); }
+.game-topline { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: .92rem; margin-bottom: 10px; }
+.game-topline span { font-weight: 900; color: var(--brand-2); }
+.teams { display: grid; gap: 8px; }
+.team-row { display: grid; grid-template-columns: 34px 36px 1fr auto; align-items: center; gap: 10px; padding: 10px; border-radius: 18px; background: rgba(255,255,255,.52); }
+.team-row img { width: 34px; height: 34px; object-fit: contain; }
+.team-row span { display: block; color: var(--muted); font-size: .84rem; }
+.team-row b { font-size: 1.7rem; }
+.winner strong, .winner b { color: var(--brand); }
+.star { border: 0; background: rgba(20,63,107,.08); border-radius: 12px; height: 34px; color: var(--brand); font-weight: 900; }
+.venue { margin: 10px 0 0; font-size: .88rem; }
+.competition-list, .favorite-list, .settings-grid { display: grid; gap: 10px; margin-top: 16px; }
+.competition-row { display: grid; grid-template-columns: 120px 1fr minmax(160px, auto); gap: 10px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.45); }
+.competition-copy span { display: block; color: var(--muted); font-size: .84rem; }
+.pill { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 10px 12px; font-weight: 900; color: var(--brand); }
+.pill.selected { color: white; background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+select { width: 100%; border: 1px solid var(--line); background: rgba(255,255,255,.85); color: #102036; border-radius: 14px; padding: 10px; }
+.favorite-list { display: flex; flex-wrap: wrap; }
+.favorite-chip { display: inline-grid; grid-template-columns: auto auto auto; align-items: center; gap: 8px; padding: 9px 10px 9px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+.favorite-chip small { color: var(--muted); font-weight: 800; }
+.favorite-chip button { border: 0; border-radius: 999px; background: rgba(20,63,107,.08); width: 24px; height: 24px; }
+.settings-grid label { display: flex; gap: 10px; align-items: center; font-weight: 750; }
+.empty { text-align: center; padding: 32px 20px; }
+
+@media (max-width: 700px) {
+  .hero { grid-template-columns: 58px 1fr; gap: 14px; }
+  .app-mark { width: 58px; height: 58px; border-radius: 19px; }
+  .summary-grid { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .stat { padding: 14px; }
+  .stat strong { font-size: 1.8rem; }
+  .control-card { align-items: stretch; flex-direction: column; }
+  .competition-row { grid-template-columns: 1fr; }
+  .team-row { grid-template-columns: 30px 32px 1fr auto; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { color: #eaf5ff; background: #081827; --card: rgba(14, 31, 48, 0.78); --line: rgba(204, 226, 245, 0.14); --muted: #9db2c4; --shadow: 0 22px 55px rgba(0,0,0,.25); }
+  body { background: radial-gradient(circle at top left, rgba(25, 170, 192, .18), transparent 30rem), linear-gradient(180deg, #071622, #0d2033); }
+  .tabs .active, .team-row, .pill, .favorite-chip { background: rgba(255,255,255,.1); }
+  select { background: rgba(255,255,255,.1); color: #eaf5ff; }
+}
